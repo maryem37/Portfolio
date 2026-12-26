@@ -3666,35 +3666,36 @@
             </div>
           </div>
 
-          <!-- Project: EVA-Guard (in progress) -->
-          <div class="v-card" data-project-domains="ai cybersecurity devops">
+          <!-- Project: EVA-Guard -->
+          <div class="v-card" data-project-domains="ai cybersecurity devops" onclick="openProjectModal(11)">
             <div class="v-card__top">
               <span class="v-cat-pill">Ethereum Security</span>
-              <span class="project-status-badge">In progress</span>
+              <span class="v-brand-pill">CrewAI Pattern · 5 Agents</span>
             </div>
             <h4 class="v-card__title">EVA-Guard</h4>
-            <p class="v-card__sub">Research prototype for monitoring Ethereum nodes: ML detects anomalies, while LLM + RAG agents interpret alerts and correlate multi-source evidence. The README lists a proposed stack; it does not document these integrations as implemented.</p>
-            <div class="v-card__tags" aria-label="Proposed technologies">
+            <p class="v-card__sub">A completed research prototype for Ethereum node security: a five-agent pipeline detects DoS and Eclipse attack signals, grounds LLM interpretations with RAG, correlates telemetry, and applies deterministic confirmation rules in a React + FastAPI SOC dashboard.</p>
+            <div class="v-card__tags" aria-label="Technologies">
               <span><i class="ri-ethereum-line" aria-hidden="true"></i> Ethereum</span>
               <span><i class="ri-code-s-slash-line" aria-hidden="true"></i> Python</span>
               <span><i class="ri-bar-chart-2-line" aria-hidden="true"></i> scikit-learn</span>
-              <span><i class="ri-node-tree" aria-hidden="true"></i> LangGraph</span>
-              <span><i class="ri-links-line" aria-hidden="true"></i> LangChain</span>
+              <span><i class="ri-node-tree" aria-hidden="true"></i> CrewAI Pattern</span>
+              <span><i class="ri-links-line" aria-hidden="true"></i> Groq LLM</span>
               <span><i class="ri-database-2-line" aria-hidden="true"></i> ChromaDB</span>
               <span><i class="ri-flashlight-line" aria-hidden="true"></i> FastAPI</span>
-              <span><i class="ri-reactjs-line" aria-hidden="true"></i> React</span>
-              <span><i class="ri-bar-chart-box-line" aria-hidden="true"></i> Pandas</span>
-              <span><i class="ri-git-branch-line" aria-hidden="true"></i> Git</span>
+              <span><i class="ri-reactjs-line" aria-hidden="true"></i> React + Vite</span>
+              <span><i class="ri-pulse-line" aria-hidden="true"></i> OpenTelemetry</span>
+              <span><i class="ri-bar-chart-box-line" aria-hidden="true"></i> SHAP / LIME</span>
             </div>
             <div class="v-card__actions">
-              <a href="https://github.com/maryem37/EVA-Guard" target="_blank" rel="noopener noreferrer" class="v-card__link">
-                <i class="ri-github-line"></i> Repository
+              <span class="v-card__link"><i class="ri-video-line" aria-hidden="true"></i> Project Details &amp; Demo</span>
+              <a href="https://github.com/maryem37/EVA-Guard" target="_blank" rel="noopener noreferrer" class="v-card__link" onclick="event.stopPropagation()">
+                <i class="ri-github-line" aria-hidden="true"></i> Repository
               </a>
             </div>
           </div>
 
           <!-- Project in progress: AI-Driven QA Pipeline -->
-          <div class="v-card" data-project-domains="ai qa devops" onclick="openProjectModal(11)">
+          <div class="v-card" data-project-domains="ai qa devops" onclick="openProjectModal(12)">
             <div class="v-card__top">
               <span class="v-cat-pill">QA Automation</span>
               <span class="project-status-badge">In progress</span>
@@ -3741,7 +3742,7 @@
           </div>
 
           <!-- Project: Carve-out Copilot -->
-          <div class="v-card v-card--compact" data-project-domains="ai data devops" onclick="openProjectModal(12)">
+          <div class="v-card v-card--compact" data-project-domains="ai data devops" onclick="openProjectModal(13)">
             <div class="v-card__top">
               <span class="v-cat-pill">Enterprise IT · Decision Intelligence</span>
               <span class="v-brand-pill">Carve-out Copilot</span>
@@ -4790,6 +4791,31 @@
         report: ""
       },
       {
+        t: "EVA-Guard",
+        sub: "Agentic Ethereum Node Attack Detection & SOC Dashboard",
+        d: "A completed research prototype for monitoring a Geth Ethereum node. Its five-agent CrewAI-pattern pipeline combines a scikit-learn Random Forest and an Eclipse heuristic, Groq LLM + ChromaDB RAG interpretation, ±60-second multi-source telemetry correlation, deterministic attack confirmation, and SOC reporting in a React + FastAPI dashboard. LLM output proposes an explanation; a separate deterministic rule engine makes the final confirmation decision.",
+        metrics: [
+          { val: "96.4%", lbl: "End-to-end accuracy", sub: "885 / 918 windows in the documented local testbed" },
+          { val: "100%", lbl: "Normal specificity", sub: "0 false positives across 720 normal windows" },
+          { val: "165 / 167", lbl: "Confirmed alerts correct", sub: "2 additional alerts returned indeterminate" },
+          { val: "5 agents", lbl: "Sequential pipeline", sub: "Detection, interpretation, correlation, confirmation, reporting" }
+        ],
+        archTitle: "Five-Agent Ethereum Security Pipeline",
+        archDesc: "The prototype was evaluated on a local Geth testbed with four peers and documented DoS P2P and Eclipse attack campaigns. Results are specific to this controlled testbed; the README notes one Eclipse campaign and calls for broader validation.",
+        agents: [
+          { name: "DetectionAgent", role: "Scikit-learn Random Forest detects P2P DoS patterns; a dedicated peer-composition heuristic flags Eclipse behavior." },
+          { name: "InterpretationAgent", role: "Uses Groq gpt-oss-120b with ChromaDB RAG to form an evidence-grounded attack hypothesis, with an offline fallback." },
+          { name: "CorrelationAgent", role: "Correlates P2P, host, and RPC telemetry over a ±60-second window while removing labels that could leak the answer." },
+          { name: "ConfirmationAgent", role: "Applies deterministic multi-source rules and can return CONFIRMEE, NON_CONFIRMEE, or INDETERMINEE." },
+          { name: "ReportingAgent + SOC dashboard", role: "Produces a structured incident bulletin and displays telemetry, agent traces, and decisions in React + FastAPI." }
+        ],
+        video: "videos/Recording 2026-11-29 012709.mp4",
+        videoLabel: "EVA-Guard — Demo recording · 29 November 2026",
+        repo: "https://github.com/maryem37/EVA-Guard",
+        report: "https://github.com/maryem37/EVA-Guard/blob/main/README.md",
+        reportLabel: "Architecture, testbed, evaluation, and setup (README)"
+      },
+      {
         t: "Pipeline QA complet piloté par IA",
         sub: "End-to-End AI-Assisted Software Testing Pipeline",
         d: "A complete QA pipeline applied to a multi-service room-booking platform. A language model generates test cases from manually written requirements and produces API and Playwright UI tests. Human review, Jira/Xray export, GitHub Actions execution, and a reproducible summary report complete the workflow.",
@@ -5575,14 +5601,14 @@
         "En cours de développement : un agent IA surveille les KPI, signale les variations importantes, identifie les produits ou régions concernés et prépare une synthèse pour Power BI.",
         "Système distribué de détection d’intrusions avec Suricata sur trois sites, reliés par Tailscale et déployés avec K3s, avec une réponse réseau via nftables.",
         "Entrepôt SQL Server de bout en bout intégrant des données ERP et CRM via les couches Bronze, Silver et Gold, un schéma en étoile, des contrôles qualité et des vues prêtes pour l’analyse.",
-        "Prototype de recherche pour surveiller les nœuds Ethereum : le machine learning détecte les anomalies, puis des agents LLM + RAG interprètent les alertes et corrèlent des preuves multi-sources.",
+        "Prototype de recherche terminé pour surveiller un nœud Ethereum Geth : un pipeline de cinq agents détecte les signaux DoS et Eclipse, interprète les alertes avec Groq + RAG, corrèle la télémétrie multi-source et applique des règles déterministes de confirmation dans un dashboard SOC React + FastAPI.",
         "Pipeline QA de bout en bout appliqué à une plateforme de réservation : un LLM génère les cas de test et les tests API/UI Playwright, avec revue humaine, export Jira/Xray, exécution GitHub Actions et rapport de synthèse.",
         "Système multi-agents d’analyse de données qui route les demandes en langage naturel vers des agents SQL et ETL spécialisés, puis évalue la réponse finale avec un juge IA."
       ],
       "#project-catalog .v-card__actions .v-card__link": [
         "Détails du projet et démo", "Dépôt GitHub", "Détails du projet et démo", "Dépôt GitHub"
       ],
-      "#project-catalog .v-brand-pill": ["Databricks · LangGraph", "Talan & ENIS", "VORTEX · LangGraph", "FastMCP", "Stack AWS", "Apache Kafka", "XGBoost & Flask", "FastAPI & Ollama", "IDS distribués", "SQL Server · Medallion", "LangGraph · PostgreSQL"],
+      "#project-catalog .v-brand-pill": ["Databricks · LangGraph", "Talan & ENIS", "VORTEX · LangGraph", "FastMCP", "Stack AWS", "Apache Kafka", "XGBoost & Flask", "FastAPI & Ollama", "IDS distribués", "SQL Server · Medallion", "CrewAI · 5 agents", "LangGraph · PostgreSQL"],
       "#project-catalog .project-status-badge": ["En cours", "En cours", "En cours"],
       "#project-catalog .v-card__actions .v-card__link:nth-child(1)": [
         "Détails du projet et démo", "Détails du projet et démo", "Détails et métriques", "Détails et métriques",
@@ -5592,6 +5618,8 @@
       "#project-catalog .v-card__actions .v-card__link:nth-child(2)": [
         "Dépôt GitHub", "Dépôt GitHub", "Dépôt GitHub", "Dépôt GitHub", "Dépôt GitHub", "Dépôt GitHub", "Dépôt GitHub", "Dépôt GitHub"
       ],
+      "#project-catalog .v-card:nth-child(12) .v-card__actions .v-card__link:nth-child(1)": "Détails du projet et démo",
+      "#project-catalog .v-card:nth-child(12) .v-card__actions .v-card__link:nth-child(2)": "Dépôt GitHub",
       "#project-catalog .v-card:nth-child(8) .v-card__tags span": ["Informatique décisionnelle", "Suivi des KPI", "Power BI"],
       "#project-catalog .v-card:nth-child(11) .v-card__tags span:nth-child(4)": "Gestion des tests"
     };
